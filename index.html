@@ -4,33 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Landing</title>
-    <!-- Google Tag Manager Standard -->
-     <!-- <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-        })(window,document,'script','dataLayer','GTM-W3FN9J3S');
-      </script> -->
-    <!-- End Google Tag Manager Standard -->
-
-    <!-- Google Tag Manager via Stape Custom Loader -->
-    <script>
-      (function(w,d,s,l,i){
-        w[l]=w[l]||[];
-        w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
-        var f=d.getElementsByTagName(s)[0],
-            j=d.createElement(s),
-            dl=l!='dataLayer'?'&l='+l:'';
-        j.async=true;
-        j.src='https://omtwbnzw.eut.stape.net/bhbomtwbnzw.js?9th=Hh5TJSM5QDhEPCBbPUc%2BSQFHXExG&id='+i+dl;
-        f.parentNode.insertBefore(j,f);
-      })(window,document,'script','dataLayer','GTM-W3FN9J3S');
-    </script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-W3FN9J3S');</script>
     <!-- End Google Tag Manager -->
-
-    <!-- IUBENDA -->
-    <!-- <script type="text/javascript" src="https://embeds.iubenda.com/widgets/b23cc04f-71ff-4aff-9aa4-66e0e757c42e.js"></script> -->
-    <!-- FINE IUBENDA -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
@@ -58,22 +38,18 @@
   </head>
   <body>
 
-    <!-- Google Tag Manager Standard (noscript) -->
-    <!-- <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W3FN9J3S" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript> -->
-    <!-- End Google Tag Manager Standard (noscript) -->
-     
-    <!-- Google Tag Manager Stape (noscript) -->
-    <noscript><iframe src="https://omtwbnzw.eut.stape.net/ns.html?id=GTM-W3FN9J3S" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager Stape (noscript) -->
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W3FN9J3S" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
 
 
     <div class="container">
       <h1>Test</h1>
 
       <div class="card">
-        <form class="stack" action="thank-you.html" method="get">
-          <input class="input" type="text" name="name" placeholder="Nome" aria-label="Nome" />
-          <input class="input" type="email" name="email" placeholder="Email" aria-label="Email" />
+        <form class="stack" id="lead-form" action="thank-you.html" method="get">
+          <input class="input" type="text" id="lead-name" placeholder="Nome" aria-label="Nome" autocomplete="given-name" />
+          <input class="input" type="email" id="lead-email" placeholder="Email" aria-label="Email" autocomplete="email" />
           <button class="btn btn-primary" id="btn-submit" type="submit">Invia</button>
         </form>
       </div>
@@ -95,6 +71,20 @@
 
     <script>
     document.addEventListener('DOMContentLoaded', function() {
+      // Form: i campi non hanno attributo "name", quindi nessun dato personale finisce nell'URL.
+      // I dati restano nella sessionStorage della scheda e GTM li legge solo nei tag con consenso.
+      var form = document.getElementById('lead-form');
+      if (form) {
+        form.addEventListener('submit', function() {
+          try {
+            sessionStorage.setItem('gtm_user_data', JSON.stringify({
+              first_name: document.getElementById('lead-name').value.trim(),
+              email: document.getElementById('lead-email').value.trim().toLowerCase()
+            }));
+          } catch (e) {}
+        });
+      }
+
       var video = document.querySelector('video');
       if (video) {
         video.addEventListener('play', function() {
