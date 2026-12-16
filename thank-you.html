@@ -5,6 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Thank You</title>
 
+    <!-- Dati del form: dalla sessionStorage al dataLayer (una sola volta), letti da GTM solo nei tag con consenso -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      try {
+        var gtmUserData = sessionStorage.getItem('gtm_user_data');
+        if (gtmUserData) {
+          window.dataLayer.push({ gtm_user_data: JSON.parse(gtmUserData) });
+          sessionStorage.removeItem('gtm_user_data');
+        }
+      } catch (e) {}
+    </script>
+
     <!-- Google Tag Manager Standard -->
      <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
         new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
