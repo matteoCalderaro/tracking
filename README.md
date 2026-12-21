@@ -1,42 +1,27 @@
-# GTM Test Pages
+# Pagine di prova per Google Tag Manager
 
-Banco di prova per GTM + Meta Pixel + CAPI.
+La [landing](https://matteocalderaro.github.io/tracking/index.html) e la [pagina di conferma](https://matteocalderaro.github.io/tracking/thank-you.html) caricano il contenitore web `GTM-W3FN9J3S` tramite **Stape Custom Loader** sul dominio `omtwbnzw.eut.stape.net`.
 
-## File
+In entrambi i file i commenti `Stape Custom Loader` delimitano lo script nella sezione `<head>` e il blocco `<noscript>` nel `<body>`. Se rigeneri il loader in Stape, aggiorna entrambi i blocchi in tutte e due le pagine.
 
-- `index.html` — Landing page con form e bottone CTA
-- `thank-you.html` — Thank You page (simula conversione Lead)
+## Dal modulo al Lead
 
-## GTM Container
+Quando premi **Invia**, `index.html` salva nome ed email nella `sessionStorage` della scheda e apre `thank-you.html`. La pagina di conferma trasferisce i dati in `dataLayer` sotto la chiave `gtm_user_data` e li rimuove dalla memoria di sessione. I dati del modulo restano fuori dall’URL.
 
-**Web Container ID:** `GTM-W3FN9J3S`
+## Eventi dei Data Tag
 
-## Come pubblicare su GitHub Pages
-
-1. Crea un nuovo repository su GitHub (es. `gtm-test`)
-2. Carica entrambi i file (`index.html` e `thank-you.html`)
-3. Vai su **Settings → Pages**
-4. Source: **Deploy from branch → main → / (root)**
-5. Salva — GitHub Pages pubblica in ~1 minuto
-
-L'URL sarà: `https://tuousername.github.io/gtm-test/`
-
-## Eventi tracciati
-
-| Evento | Trigger | Pagina |
+| Evento | Quando GTM valuta il tag | Pagina |
 |---|---|---|
-| `page_view` | Caricamento pagina | entrambe |
-| `generate_lead` | Click "Invia form" | index.html |
-| `cta_click` | Click "Clicca CTA" | index.html |
-| `lead` | Caricamento TY page | thank-you.html |
+| `page_view` | Evento `iubenda_gtm_consent_event` | Entrambe |
+| `generate_lead` | DOM pronto sulla pagina di conferma | `thank-you.html` |
+| `btn-cta` | Clic sul pulsante CTA | `index.html` |
+| `video_start` | Avvio della riproduzione | `index.html` |
+| `time_on_page_30s` | Scadenza del timer di 30 secondi | `index.html` |
 
-## Event ID e deduplication
+L’attivazione dipende anche dai consensi richiesti dal tag. Per la deduplicazione tra Meta Pixel e Conversions API, il tag browser e il Data Tag usano la variabile GTM `Unique Event ID`.
 
-L'`event_id` viene generato sulla landing al momento del submit e passato alla Thank You page via query string (`?event_id=...`). Questo permette la deduplication tra Pixel client-side e CAPI server-side.
+## Pubblicazione e verifica
 
-## Come testare con GTM Preview
+GitHub Pages pubblica dalla radice del branch `main`. Per verificare gli eventi, apri **Anteprima** nel contenitore web e inserisci `https://matteocalderaro.github.io/tracking/index.html`.
 
-1. Vai su tagmanager.google.com
-2. Apri il container Web → **Anteprima**
-3. Inserisci l'URL GitHub Pages
-4. Verifica che gli eventi appaiano nel pannello GTM
+In Tag Assistant seleziona un evento e confronta le schede **Consenso** e **Tag**. In Chrome DevTools apri **Network** e filtra per `stape.net` per distinguere il caricamento dello script dalla richiesta `/data` con `event=page_view`.
