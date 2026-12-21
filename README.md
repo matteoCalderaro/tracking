@@ -1,6 +1,6 @@
 # Pagine di prova per Google Tag Manager
 
-La [landing](https://matteocalderaro.github.io/tracking/index.html) e la [pagina di conferma](https://matteocalderaro.github.io/tracking/thank-you.html) caricano il contenitore web `GTM-W3FN9J3S` tramite **Stape Custom Loader** sul dominio `omtwbnzw.eut.stape.net`.
+La [landing](https://landing.matteocalderaro.com/index.html) e la [pagina di conferma](https://landing.matteocalderaro.com/thank-you.html) caricano il contenitore web `GTM-W3FN9J3S` tramite **Stape Custom Loader** sul dominio `sgtm.matteocalderaro.com`.
 
 In entrambi i file i commenti `Stape Custom Loader` delimitano lo script nella sezione `<head>` e il blocco `<noscript>` nel `<body>`. Se rigeneri il loader in Stape, aggiorna entrambi i blocchi in tutte e due le pagine.
 
@@ -22,6 +22,6 @@ L’attivazione dipende anche dai consensi richiesti dal tag. Per la deduplicazi
 
 ## Pubblicazione e verifica
 
-GitHub Pages pubblica dalla radice del branch `main`. Per verificare gli eventi, apri **Anteprima** nel contenitore web e inserisci `https://matteocalderaro.github.io/tracking/index.html`.
+GitHub Pages pubblica dalla radice del branch `main`. Per verificare gli eventi, apri **Anteprima** nel contenitore web e inserisci `https://landing.matteocalderaro.com/index.html`.
 
-In Tag Assistant seleziona un evento e confronta le schede **Consenso** e **Tag**. In Chrome DevTools apri **Network** e filtra per `stape.net` per distinguere il caricamento dello script dalla richiesta `/data` con `event=page_view`.
+In Tag Assistant seleziona un evento e confronta le schede **Consenso** e **Tag**. In Chrome DevTools apri **Network** e filtra per `sgtm.matteocalderaro.com` per distinguere il caricamento dello script dalla richiesta `/data` con `event=page_view`.
